@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esports Arena Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        header {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00ff88;
+        }
+        header h1 {
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+            flex: 1;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        nav a, button {
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(45deg, #8a2be2, #00ff88);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 255, 136, 0.3);
+        }
+        nav a:hover, button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.6);
+        }
+        #hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: url('https://sl.bing.net/cDw36mfgHdI') no-repeat center/cover;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        #hero h2, #hero p {
+            position: relative;
+            z-index: 1;
+        }
+        #hero h2 {
+            font-size: 3rem;
+            color: #00ff88;
+            text-shadow: 0 0 20px #00ff88;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #00ff88; }
+            to { text-shadow: 0 0 30px #00ff88, 0 0 40px #00ff88; }
+        }
+        #hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #c0c0c0;
+        }
+        section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #8a2be2;
+            box-shadow: 0 4px 10px rgba(138, 43, 226, 0.3);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        .feature img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        .feature h3 {
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            color: #b0b0b0;
+        }
+        form {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 2rem auto;
+            border: 1px solid #00ff88;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+        input, select, button {
+            display: block;
+            width: 100%;
+            margin: 0.75rem 0;
+            padding: 1rem;
+            border: 1px solid #8a2be2;
+            border-radius: 10px;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDEyIDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xIDFMNiA2TDExIDEiIHN0cm9rZT0iI2UwZTBlMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 12px;
+            padding-right: 2.5rem;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        button {
+            background: linear-gradient(45deg, #8a2be2, #00ff88);
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.6);
+        }
+        #chat {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 2rem auto;
+            border: 1px solid #00ff88;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+        #chat-messages {
+            height: 250px;
+            overflow-y: auto;
+            background: #0a0a0a;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #8a2be2;
+        }
+        #chat-messages p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        #chat-messages img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #00ff88;
+        }
+        #chat-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+        #chat-input input {
+            flex: 1;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(26, 26, 46, 0.9);
+            color: #b0b0b0;
+            box-shadow: 0 -4px 10px rgba(138, 43, 226, 0.5);
+        }
+        .tournament-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .tournament-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        .player-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(26, 26, 46, 0.8);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #00ff88;
+            margin: 0.5rem 0;
+        }
+        .player-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff88;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav {
+                flex-direction: column;
+            }
+            #hero h2 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 2rem 1rem;
+            }
+            form {
+                padding: 2rem 1rem;
+            }
+            .feature {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="logo" src="https://i.ibb.co/qkXm9Tv/sports-arena-logo.png" alt="Sports Arena Logo">
+        <h1>Esports Arena Hub</h1>
+        <nav>
+            <a href="#tournaments">🏆 Tournaments</a>
+            <a href="#players">🔍 Find Players</a>
+            <a href="#chat">💬 Chat</a>
+            <button id="register-btn">🚀 Register Now</button>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h2>Play Tournaments, Win Cash Prizes!</h2>
+        <p>Join authentic esports events with anti-cheating tech. Connect with real players, track your progress, and compete for rewards in a vibrant community.</p>
+    </section>
+
+    <section id="features">
+        <div class="feature">
+            <img src="https://via.placeholder.com/60x60?text=Player1" alt="Player Avatar">
+            <div>
+                <h3>🛡️ Anti-Cheating</h3>
+                <p>Our system detects unfair play automatically, ensuring every match is fair and fun.</p>
+            </div>
+        </div>
+        <div class="feature">
+            <img src="https://via.placeholder.com/60x60?text=Player2" alt="Player Avatar">
+            <div>
+                <h3>📈 Progress Tracking</h3>
+                <p>Monitor your wins, losses, and rankings in personalized dashboards.</p>
+            </div>
+        </div>
+        <div class="feature">
+            <img src="https://via.placeholder.com/60x60?text=Player3" alt="Player Avatar">
+            <div>
+                <h3>🤝 Real Connections</h3>
+                <p>Chat and team up with verified players from around the world.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tournaments">
+        <h2>Upcoming Tournaments</h2>
+        <p>Register for authentic events with cash prizes. (Simulated list)</p>
+        <ul style="list-style: none; padding: 0;">
+            <li class="tournament-item" style="background: rgba(26, 26, 46, 0.8); padding: 1rem; margin: 0.5rem 0; border-radius: 10px; border: 1px solid #00ff88;">
+                <img src="https://logos-world.net/wp-content/uploads/2020/12/Valorant-Logo.png" alt="Valorant Logo">
+                <div>🏆 Valorant Championship - $5,000 Prize Pool</div>
+            </li>
+            <li class="tournament-item" style="background: rgba(26, 26, 46, 0.8); padding: 1rem; margin: 0.5rem 0; border-radius: 10px; border: 1px solid #00ff88;">
+                <img src="https://logos-world.net/wp-content/uploads/2022/01/CS-GO-Logo.png" alt="CS:GO Logo">
+                <div>🎯 CS:GO League - $10,000 Prize Pool</div>
+            </li>
+            <li class="tournament-item" style="background: rgba(26, 26, 46, 0.8); padding: 1rem; margin: 0.5rem 0; border-radius: 10px; border: 1px solid #00ff88;">
+                <img src="https://logos-world.net/wp-content/uploads/2020/12/League-of-Legends-Logo.png" alt="League of Legends Logo">
+                <div>⚔️ League of Legends Cup - $15,000 Prize Pool</div>
+            </li>
+        </ul>
+    </section>
+
+    <section id="players">
+        <h2>Find Players</h2>
+        <p>Search for teammates or opponents by game and skill. (Simulated search)</p>
+        <form id="player-search">
+            <select id="game-select">
+                <option>Select Game</option>
+                <option>Valorant</option>
+                <option>CS:GO</option>
+                <option>League of Legends</option>
+            </select>
+            <input type="text" placeholder="Skill Level (e.g., Beginner)" id="skill-input">
+            <button type="submit">🔍 Search</button>
+        </form>
+        <div id="search-results">
+            <div class="player-card">
+                <img src="https://via.placeholder.com/50x50?text=PlayerA" alt="Player Avatar">
+                <div><strong>PlayerA</strong> - Valorant Expert</div>
+            </div>
+            <div class="player-card">
+                <img src="https://via.placeholder.com/50x50?text=PlayerB" alt="Player Avatar">
+                <div><strong>PlayerB</strong> - CS:GO Pro</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registration">
+        <h2>Register for a Tournament</h2>
+        <form id="register-form">
+            <input type="text" placeholder="Player Name" id="name" required>
+            <select id="game" required>
+                <option>Select Game</option>
+                <option>Valorant</option>
+                <option>CS:GO</option>
+                <option>League of Legends</option>
+            </select>
+            <input type="text" placeholder="Skill Level" id="skill" required>
+            <button type="submit">🚀 Join Tournament</button>
+        </form>
+    </section>
+
+    <section id="chat">
+        <h2>Real Player Chat</h2>
+        <div id="chat-messages">
+            <p><img src="https://via.placeholder.com/30x30?text=Sys" alt="System Avatar"><strong>System:</strong> Welcome to the chat! Connect with players. 🌐</p>
+        </div>
+        <div id="chat-input">
+            <input type="text" placeholder="Type a message..." id="message-input">
+            <button id="send-btn">📤 Send</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Esports Arena Hub. All rights reserved. | Terms | Privacy</p>
+    </footer>
+
+    <script>
+        document.getElementById('register-btn').addEventListener('click', function() {
+            document.getElementById('registration').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration submitted! Welcome to the tournament.');
+        });
+
+        document.getElementById('player-search').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Search functionality is simulated for demo purposes.');
+        });
+
+        document.getElementById('send-btn').addEventListener('click', function() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            if (message) {
+                const chatMessages = document.getElementById('chat-messages');
+                const newMessage = document.createElement('p');
+                newMessage.innerHTML = `<img src="https://via.placeholder.com/30x30?text=You" alt="Your Avatar"><strong>You:</strong> ${message}`;
+                chatMessages.appendChild(newMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                input.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
